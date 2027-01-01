@@ -12,7 +12,7 @@ Run these offline checks from the repository root:
 
 ```sh
 python3 checks/generate_site_snapshot.py
-node --test docs/model.test.mjs
+node --test docs/model.test.mjs docs/molecular-model.test.mjs
 # After serving docs/ locally, with Playwright Chromium installed:
 BASE_URL=http://127.0.0.1:8000/ node docs/browser.test.mjs
 ```
@@ -22,3 +22,24 @@ byte agreement. To deliberately update the snapshot, review the pinned
 source changes and run with `--write`. The count-only tool remains bounded
 at n=64 and the original generator remains bounded at n=16. No network
 requests, clinical predictions, drug candidate claims, or legal clearance.
+
+## Molecular observatory
+
+The main page's `#molecules` section includes water (CID 962), methane (297),
+ethanol (702), and caffeine (2519), with all graph atoms including hydrogen.
+The source-linked IDs are public reference identities, not newly released
+candidates; methane and ethanol were independently checked against indexed
+PubChem identity pages. Water and caffeine also link the existing immutable
+identity pilot (caffeine's heavy vertices match its InChI connectivity).
+One SVG edge denotes connectivity, never bond multiplicity or a measured
+distance. Positions are original **dimensionless schematic layouts**, not
+experimental or computed conformers. Atom sizes and perspective are display
+choices. The public PUG REST 3D records could not be retrieved in this release;
+no coordinates from PubChem are represented as retrieved. See the official
+[PubChem3D description](https://pubchem.ncbi.nlm.nih.gov/docs/pubchem3d).
+No runtime external requests or new clinical, chemical-performance, or legal
+inferences. The separate exact count atlas and hard graph caps are unchanged.
+Use `?molecule=2519#molecules` to select caffeine, keyboard arrows, rotation
+buttons, pointer drag, or the atom/edge selector; reset restores the starting
+orientation. Unknown IDs fall back to water; an invalid manifest disables
+the interactive panel and retains an explicitly labeled static water diagram.

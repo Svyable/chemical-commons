@@ -3,6 +3,41 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 assert.ok(process.env.BASE_URL,'Set BASE_URL to a local static server of docs/');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
+const molecules=async(page)=>{
+ const select=page.locator('#molecular-select'),view=page.locator('#molecular-view');
+ await select.selectOption('2519');
+ assert.equal(await page.locator('#molecular-name').textContent(),'Caffeine');
+ assert.equal(await page.locator('#molecular-formula').textContent(),'C₈H₁₀N₄O₂');
+ assert.equal(await view.locator('[data-atom]').count(),24);
+ assert.equal(await view.locator('[data-edge]').count(),25);
+ const before=await view.innerHTML();await view.focus();await view.press('ArrowRight');
+ assert.notEqual(await view.innerHTML(),before);
+ await page.locator('#molecular-reset').click();assert.equal(await view.innerHTML(),before);
+ await page.locator('#molecular-hydrogen').uncheck();assert.equal(await view.locator('[data-atom]').count(),14);
+ await page.locator('#molecular-inspect').selectOption('a0');assert.match(await page.locator('#molecular-readout').textContent(),/Atom 1 · C/);
+ await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Connection 1/);
+ await page.locator('#molecular-hydrogen').check();
+ assert.equal(await page.locator('#molecular-source').getAttribute('href'),'https://pubchem.ncbi.nlm.nih.gov/compound/2519');
+ const share=new URL(await page.locator('#molecular-share').getAttribute('href'));
+ assert.equal(share.searchParams.get('molecule'),'2519');assert.equal(share.hash,'#molecules');assert.equal(share.searchParams.get('n'),'64');
+ await select.selectOption('297');assert.equal(await view.locator('[data-atom]').count(),5);
+ await view.scrollIntoViewIfNeeded();const box=await view.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
+ await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.55,{steps:5});await page.mouse.up();
+ assert.notEqual(await page.locator('#molecular-orientation').textContent(),'-17° / 10°');
+ await page.goto(share.href);await page.getByText('Caffeine',{exact:true}).first().waitFor();
+ assert.equal(await page.locator('#molecular-cid').textContent(),'2519');assert.equal(await page.locator('#exact-n').textContent(),'64');
+ // A bad local reference manifest must not interfere with the preexisting atlas.
+ await page.route('**/molecular-data.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export default []'}));
+ await page.reload();await page.getByText('Reference data unavailable or invalid; interactive view disabled.',{exact:true}).waitFor();
+ assert.ok(await page.locator('#molecular-select').isDisabled());
+ assert.equal(await page.locator('#molecular-mode').textContent(),'Static schematic fallback');
+ assert.equal(await page.locator('#exact-n').textContent(),'64');
+ await page.unroute('**/molecular-data.mjs');
+ await page.route('**/molecular-data.mjs',route=>route.fulfill({status:404,body:'Not found'}));
+ await page.reload();await page.getByText('Reference data unavailable or invalid; interactive view disabled.',{exact:true}).waitFor();
+ assert.ok(await page.locator('#molecular-select').isDisabled());
+ await page.unroute('**/molecular-data.mjs');
+};
 const motion=async (page)=>{
  for(const selector of ['.logo-bond','.atlas-bond']){
   const style=await page.locator(selector).evaluate(e=>{const c=getComputedStyle(e);return [c.animationName,c.animationDuration,c.animationIterationCount]});
@@ -51,6 +86,7 @@ try{
    assert.equal(await page.locator('#graph-status').textContent(),'Class 4 of 5 · 6 vertices · 5 edges');
    await page.locator('#explore summary').click();
    assert.equal(await page.locator('#data-table tr').count(),64);
+   await molecules(page);
    const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
    assert.ok(d.s<=d.w,'Atlas overflow '+width+': '+JSON.stringify(d));
    console.log('PASS atlas '+width+'px');
