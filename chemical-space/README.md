@@ -8,7 +8,7 @@ For a fixed finite alphabet of atom labels A and bond labels B (including no bon
 
 There are at most |A|^n |B|^(n(n-1)/2) raw graphs at size n. Each bounded model is finite. The increasing union over unbounded n is countable, not a finite downloadable database. An unrestricted graph includes nonphysical structures; graph admissibility does not itself establish existence, stability, synthesizability, activity, safety, or a legally enabling disclosure. Charge, isotopes, stereochemistry, tautomers, mixtures, coordination and polymer models need separate explicitly versioned conventions. Completeness claims must name the model, equivalence, exclusions and size bound.
 
-The formalization target is a reusable graph-enumeration correctness specification: soundness, completeness relative to the stated predicate, no duplicate canonical classes and exact finite bounds. The written counting argument above is elementary; no Lean theorem, validated chemical generator or coverage of physical reality is claimed here.
+The formalization target is a reusable graph-enumeration correctness specification: soundness, completeness relative to the stated predicate, no duplicate canonical classes and exact finite bounds. The written counting argument above is elementary; no Lean theorem, chemically validated generator or coverage of physical reality is claimed here.
 
 ## Existing chemical space is enormous
 
@@ -34,10 +34,86 @@ For appropriate new public data, aim for permissive licensing on original materi
 
 ## First release
 
-Zero newly enumerated structures and zero imported database rows. The manifest below is a bibliographic source index, not evidence that all sources have been downloaded or are legally redistributable. The next practical milestone is rights-aware identity and evidence matching against documented public records, with a small benign reference benchmark and independently verified duplicate/error controls.
+Zero newly released structure records and zero imported database rows. The manifest below is a bibliographic source index, not evidence that all sources have been downloaded or are legally redistributable. The next practical milestone is rights-aware identity and evidence matching against documented public records, with a small benign reference benchmark and independently verified duplicate/error controls.
 
 ## Initial identity pilot and scale target
 
 [12 public reference identities](reference-identities.json) are recorded separately from the eight source catalogs. Five exact string/identifier controls passed: two known enantiomer pairs have the same formula and the same first InChIKey block but distinct full keys; glucose and fructose have the same formula but distinct connectivity; a repeated CID counts once; and missing keys do not imply equality. These are public observations, not 12 new molecules or patent findings. An InChIKey is a hash and a useful lookup key, not a proof of identity in every chemical model.
 
 A trillion rights-cleared, model-valid unique records is an aspirational scale target, not a current count. At 50 bytes per explicit row, the raw lower planning estimate is 50 TB in decimal units; 100 bytes is 100 TB. Neither includes source evidence, indexing, compression costs or replica overhead. Prefer scoped, content-addressed partitions and reproducible manifests; count only released rows after validating canonical identity and deduplication. Keep these separate counters: public source catalogs, public reference identities, new model-generated candidates, independently reproduced records, experimental evidence, and claim-specific legal review. The actual current new-candidate count remains zero. Avoid reenumerating already published chemical space merely to inflate a total.
+
+## Bounded quartic-tree generator
+
+The [offline generator](generate_quartic_trees.py) implements one very small exact
+graph model: finite connected acyclic simple graphs with n vertices and maximum
+degree four, representing constitutional saturated-carbon skeleton classes with
+implicit hydrogen count 2n+2. **Default n ≤ 10, enforced hard cap n ≤ 16.**
+It uses only the Python standard library and performs no network operations.
+This is graph enumeration, not a physical-validity filter, drug discovery,
+experimental characterization, stereochemical enumeration, or patent screening.
+
+```sh
+python3 chemical-space/generate_quartic_trees.py --self-test
+python3 chemical-space/generate_quartic_trees.py --max-n 10
+# Explicit local opt-in, tiny example only:
+python3 chemical-space/generate_quartic_trees.py --max-n 4 --format jsonl
+```
+
+The default output is a manifest with each size's class count and SHA256 of
+its lexicographically sorted canonical codes, ASCII with a final LF on each
+line. JSONL is optional and contains only graph encodings, not evidence or
+candidate records. No generated structures or output datasets are committed.
+Neither command uploads anything or modifies the cancer ledger.
+
+### Why the algorithm is complete within this model
+
+Start with the single vertex. Every larger nonempty finite tree has a leaf;
+deleting one gives a smaller connected tree whose maximum degree is still at
+most four, and its former neighbor has degree at most three. Conversely,
+adjoining one leaf at any vertex of degree below four preserves the model.
+Consequently, leaf extension of one representative of every smaller class
+covers every larger class by induction. No general chemical graph class or
+unbounded physical space is included.
+
+Repeated removal of all terminal leaves selects the invariant one-vertex
+center or the invariant two-vertex central edge. A rooted subtree is encoded
+as parentheses surrounding the lexicographically sorted encodings of its
+children. Induction on the subtree size proves equality exactly when rooted
+trees are isomorphic: the sorted child codes are the same multiset, and
+matched children are recursively isomorphic. The vertex-centered key begins
+with V and its rooted code; the edge-centered key begins with E and the two
+sorted rooted half-tree codes. Parentheses make the concatenation uniquely
+parseable. Center preservation and the rooted argument prove that this key
+is equal exactly on the same unrooted tree class. The generator keeps exactly
+one representative per key. The degree sum is 2(n−1), so implicit hydrogens
+sum to 4n−2(n−1)=2n+2.
+
+This is an elementary mathematical proof sketch, not a Lean kernel receipt.
+The SHA256 manifest is a reproducibility fingerprint, not the isomorphism
+decider; deduplication uses full canonical strings.
+
+### Acceptance and prior art
+
+The counts for sizes 1 through 16 agree with the classical quartic-tree/alkane
+sequence [OEIS A000602](https://oeis.org/A000602) and the historical enumeration
+discussed by [Rains and Sloane, On Cayley's Enumeration of Alkanes (or 4-Valent
+Trees)](https://ftp.gwdg.de/pub/misc/EMIS/journals/JIS/cayley.html).
+Observed per-size counts: 1, 1, 1, 2, 3, 5, 9, 18, 35, 75, 159, 355, 802,
+1858, 4347, 10359. Total 150 through size 10 and 18,030 through size 16.
+These are long-known class counts, not newly discovered molecules.
+
+The exact self-test independently generates all labeled trees through n=7
+using Prüfer sequences, rejects degree above four, compares the center code
+with a separate all-root code and checks the class sets coincide. Local
+controls passed: 18,026 admissible labeled trees, 264 random relabelings
+(fixed seed), eight invalid graph/size inputs, all 16 reference counts, and
+deterministic manifest repetition. The actual CLI also produced the expected
+manifest counts and rejected size 17, and its tiny JSONL output had five
+unique codes through n=4. No claim of independent chemical validation,
+scientific novelty, actual experimental evidence, or legal consequence is made.
+
+Generator source: original code, 0BSD (SPDX header). Reference counts and
+historical attribution are sourced factual mathematics; no external dataset
+has been copied. Future scope changes, e.g. cycles, atom labels, charges,
+multiple bonds or stereochemistry, require separate safety, scientific and
+identity-model review; the current program deliberately refuses those inputs.
