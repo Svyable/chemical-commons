@@ -7,6 +7,15 @@ const quantum=async(page)=>{
  const select=page.locator('#quantum-state'),view=page.locator('#quantum-view'),canvas=page.locator('#quantum-canvas');
  assert.equal(await select.locator('option').count(),15);
  await select.selectOption('2p:1');assert.match(await page.locator('#quantum-equation-detail').textContent(),/Axial node/);
+ await view.selectOption('phase-surface');await page.locator('#quantum-reset').click();assert.match(await page.locator('#quantum-status').textContent(),/constant-density surface/);
+ const surfaceBefore=await canvas.evaluate(c=>c.toDataURL());await page.locator('#quantum-level').fill('40');
+ await page.waitForFunction(()=>document.querySelector('#quantum-level-output').textContent==='40%');
+ assert.match(await page.locator('#quantum-level-value').textContent(),/dimensionless/);
+ assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),surfaceBefore);
+ assert.equal(new URL(await page.locator('#quantum-share').getAttribute('href')).searchParams.get('qlevel'),'40');
+ await view.selectOption('density-surface');await select.selectOption('mix');
+ assert.equal(await view.inputValue(),'density-cloud');assert.ok(await page.locator('#quantum-level').isDisabled());
+ await select.selectOption('2p:1');
  await view.selectOption('density-cloud');await canvas.scrollIntoViewIfNeeded();
  const orient=await page.locator('#quantum-orientation').textContent();
  await canvas.focus();await canvas.press('ArrowRight');assert.notEqual(await page.locator('#quantum-orientation').textContent(),orient);

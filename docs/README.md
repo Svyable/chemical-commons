@@ -12,7 +12,7 @@ Run these offline checks from the repository root:
 
 ```sh
 python3 checks/generate_site_snapshot.py
-node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs
+node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs docs/quantum-surface.test.mjs
 # After serving docs/ locally, with Playwright Chromium installed:
 BASE_URL=http://127.0.0.1:8000/ node docs/browser.test.mjs
 ```
@@ -84,3 +84,23 @@ and controlled three-dimensional normalization quadrature (radius 75a₀,
 500 radial Simpson steps, 24 cos-polar Simpson steps, 12 azimuth samples,
 tolerance 0.002). These are numerical regressions of the formulas, not an
 independent proof of the Schrödinger equation or an experimental validation.
+
+### Constant-density surfaces
+
+The default orbital view is a phase-colored isodensity surface. For each
+stationary complex basis state, its density is axisymmetric: sample
+|ψ̃(s,0,z)|² on a finite meridional grid, subdivide its cells into triangles,
+bisect each crossed edge at the selected threshold (1–80% of the fixed
+sampled peak), and revolve the resulting segments around the z axis.
+Thus the nonzero-level 2p m=±1 surface is toroidal, with a genuine axial
+hole, not a fitted decorative torus. Different level contours need not
+enclose equal probability. The 1s sphere and the 2s inner/outer shells
+are independent shape controls; all 14 basis meshes' edge/vertex
+densities are numerically checked. Meshes are approximate sampled
+surfaces with fitted rendering scale, clipped if the sampled boundary
+intersects the chosen level; not rigorous complete level sets or electron
+paths. Shading is illustrative lighting; phase hue is the actual complex
+argument. A coherent two-state mixture is not axisymmetric, so surface
+modes are disabled for it while existing cloud/slice modes remain.
+`?orbital=2p%3A1&qview=phase-surface&qlevel=55#quantum` is a shareable
+state and level link.

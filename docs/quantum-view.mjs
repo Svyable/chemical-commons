@@ -1,18 +1,22 @@
 // SPDX-License-Identifier: 0BSD
 import {states,stateFor,defaultState,components,atPhase,density,phaseOf,displayScale,describe,quantumURL} from './quantum-model.mjs';
+import {surface} from './quantum-surface.mjs';
 const $=id=>document.getElementById(id),TAU=2*Math.PI;
-const modes={'phase-cloud':'Phase-colored cloud','density-cloud':'Probability cloud','phase-slice':'Phase-colored slice','density-slice':'Probability slice'};
+const modes={'phase-surface':'Phase-colored isodensity surface','density-surface':'Probability isodensity surface','phase-cloud':'Phase-colored cloud','density-cloud':'Probability cloud','phase-slice':'Phase-colored slice','density-slice':'Probability slice'};
 const option=(value,text)=>{const e=document.createElement('option');e.value=value;e.textContent=text;return e};
 export function initQuantum(){
- const canvas=$('quantum-canvas'),select=$('quantum-state'),modeSelect=$('quantum-view'),dial=$('quantum-phase'),play=$('quantum-play'),reset=$('quantum-reset'),turns=[...document.querySelectorAll('[data-qturn]')];
+ const canvas=$('quantum-canvas'),select=$('quantum-state'),modeSelect=$('quantum-view'),dial=$('quantum-phase'),play=$('quantum-play'),reset=$('quantum-reset'),levelDial=$('quantum-level'),turns=[...document.querySelectorAll('[data-qturn]')];
  try{
   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
   const q=new URL(location.href).searchParams,rm=matchMedia('(prefers-reduced-motion: reduce)');
-  let s=stateFor(q.get('orbital')||defaultState),mode=Object.hasOwn(modes,q.get('qview'))?q.get('qview'):'phase-cloud';
-  const initYaw=.48,initPitch=.54;let yaw=initYaw,pitch=initPitch,theta=0,playing=false,visible=false,frame=0,last=0,drag=null,scale=1,samples=[];
+  let s=stateFor(q.get('orbital')||defaultState),mode=Object.hasOwn(modes,q.get('qview'))?q.get('qview'):'phase-surface';
+  const initYaw=.48,initPitch=.54;let yaw=initYaw,pitch=initPitch,theta=0,playing=false,visible=false,frame=0,last=0,drag=null,scale=1,samples=[],mesh=null,projected=null,cacheKey='',level=55;
+  if(q.has('qlevel')&&Number.isInteger(Number(q.get('qlevel')))&&Number(q.get('qlevel'))>=1&&Number(q.get('qlevel'))<=80)level=Number(q.get('qlevel'));
+  let pendingLevel=0;
   select.replaceChildren(...states.map(a=>option(a.id,a.name)));modeSelect.replaceChildren(...Object.entries(modes).map(([k,v])=>option(k,v)));
   for(const e of [select,modeSelect,dial,play,reset,...turns])e.disabled=false;
-  const isSlice=()=>mode.endsWith('slice'),isPhase=()=>mode.startsWith('phase');
+  const isSlice=()=>mode.endsWith('slice'),isPhase=()=>mode.startsWith('phase'),isSurface=()=>mode.endsWith('surface');
+  function makeSurface(){mesh=surface(s.id,level/100,56,64,scale);projected=null;cacheKey='';}
   function makeCloud(){
    samples=[];const n=30,R=s.radius,step=2*R/n;
    for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let k=0;k<=n;k++){
@@ -31,18 +35,39 @@ export function initQuantum(){
   }
   function hue(a){return (190+360*((phaseOf(a)+Math.PI)/TAU))%360}
   function color(a,w){return isPhase()?'hsla('+hue(a)+',88%,'+(48+18*w)+'%,'+w+')':'hsla('+(202-40*w)+',88%,'+(39+44*w)+'%,'+w+')'}
+  function drawSurface(centerX,centerY,px,R){
+   const key=[yaw,pitch,centerX,centerY,px,R].join(',');
+   if(!projected||cacheKey!==key){
+    cacheKey=key;projected=[];
+    for(const f of mesh.facets){
+     const n=rotation(...f.normal),center=rotation(...f.center);
+     if(n[0]*(-center[0])+n[1]*(-center[1])+n[2]*(6*R-center[2])<=0)continue;
+     const pts=f.vertices.map(v=>{const [x,y,z]=rotation(...v),p=1/(1-z/(6*R));return [centerX+px*x*p,centerY-px*y*p]});
+     const light=Math.max(0,-.42*n[0]+.58*n[1]+.70*n[2]);
+     projected.push({pts,depth:center[2],light,parts:f.parts});
+    }
+    projected.sort((a,b)=>a.depth-b.depth);
+   }
+   ctx.globalCompositeOperation='source-over';ctx.lineWidth=.8;
+   for(const f of projected){
+    const h=isPhase()?hue(atPhase(f.parts,theta)):172;
+    const color='hsl('+h+',83%,'+(23+50*f.light)+'%)';ctx.fillStyle=color;ctx.strokeStyle=color;
+    ctx.beginPath();ctx.moveTo(...f.pts[0]);for(const p of f.pts.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fill();ctx.stroke();
+   }
+  }
   function fit(){
    const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),w=Math.max(260,Math.round(rect.width*dpr)),h=Math.round(w*13/15);
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   }
   function draw(){
-   fit();const W=canvas.width,H=canvas.height,centerX=W/2,centerY=H/2,rad=Math.min(W,H)*.455,R=s.radius,px=rad/R;
+   fit();const W=canvas.width,H=canvas.height,centerX=W/2,centerY=H/2,rad=Math.min(W,H)*.455,R=s.radius,viewR=isSurface()&&mesh?.segments.length?Math.max(.3,Math.max(...mesh.segments.flat().map(([r,z])=>Math.hypot(r,z)))*1.17):R,px=rad/viewR;
    ctx.globalCompositeOperation='source-over';ctx.fillStyle='#080f20';ctx.fillRect(0,0,W,H);
    const bg=ctx.createRadialGradient(centerX,centerY,0,centerX,centerY,rad);
    bg.addColorStop(0,'#192942');bg.addColorStop(1,'#080f20');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
    ctx.strokeStyle='#34506e';ctx.lineWidth=.8;ctx.setLineDash([2,8]);ctx.beginPath();ctx.arc(centerX,centerY,rad,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(centerX,centerY,rad/2,0,TAU);ctx.stroke();ctx.setLineDash([]);
    ctx.strokeStyle='#34506e77';ctx.beginPath();ctx.moveTo(centerX-rad,centerY);ctx.lineTo(centerX+rad,centerY);ctx.moveTo(centerX,centerY-rad);ctx.lineTo(centerX,centerY+rad);ctx.stroke();
-   if(isSlice()){
+   if(isSurface()&&mesh){drawSurface(centerX,centerY,px,R);}
+   else if(isSlice()){
     const n=100,step=2*R/n,p=step*px;ctx.globalCompositeOperation='screen';
     for(let i=0;i<n;i++)for(let j=0;j<n;j++){
      const u=-R+(i+.5)*step,v=-R+(j+.5)*step;if(u*u+v*v>R*R)continue;
@@ -59,7 +84,7 @@ export function initQuantum(){
     }
    }
    ctx.globalCompositeOperation='source-over';ctx.strokeStyle='#c7e9f3a0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(centerX-4,centerY);ctx.lineTo(centerX+4,centerY);ctx.moveTo(centerX,centerY-4);ctx.lineTo(centerX,centerY+4);ctx.stroke();
-   ctx.fillStyle='#accadd';ctx.font=Math.max(10,W/56)+'px monospace';ctx.fillText(isSlice()?'PLANE THROUGH NUCLEUS':'SPHERICAL WINDOW',12,H-12);
+   ctx.fillStyle='#accadd';ctx.font=Math.max(10,W/56)+'px monospace';ctx.fillText(isSurface()?'ISODENSITY SURFACE · FITTED VIEW':isSlice()?'PLANE THROUGH NUCLEUS':'SPHERICAL WINDOW',12,H-12);
    $('quantum-orientation').textContent=Math.round(yaw*180/Math.PI)+'° / '+Math.round(pitch*180/Math.PI)+'°';
   }
   function updateDial(){dial.value=String(Math.round(theta*180/Math.PI)%360);$('quantum-phase-output').textContent=(theta/TAU).toFixed(2)+' turn';}
@@ -70,19 +95,25 @@ export function initQuantum(){
   function schedule(){if(playing&&visible&&!frame){last=0;frame=requestAnimationFrame(tick)}}
   function setPlaying(p){playing=p;play.textContent=p?'Pause':'Play phase';play.setAttribute('aria-pressed',String(p));if(frame){cancelAnimationFrame(frame);frame=0}schedule()}
   function refreshState(){
-   select.value=s.id;modeSelect.value=mode;scale=displayScale(s.id);makeCloud();
+   if(s.id==='mix'&&isSurface())mode=isPhase()?'phase-cloud':'density-cloud';
+   select.value=s.id;modeSelect.value=mode;for(const o of modeSelect.options)o.disabled=s.id==='mix'&&o.value.endsWith('surface');
+   scale=displayScale(s.id);if(isSurface())makeSurface();else if(!isSlice())makeCloud();
+   levelDial.disabled=!isSurface();levelDial.value=String(level);$('quantum-level-output').textContent=level+'%';
+   $('quantum-level-value').textContent=isSurface()?'p = '+mesh.threshold.toExponential(3)+' (dimensionless) · '+(mesh.clipped?'sampled window edge intersects level':'no sampled window-edge clipping'):'Surface threshold inactive in cloud/slice mode.';
    $('quantum-state-label').textContent=s.name;$('quantum-kind').textContent=s.id==='mix'?'Coherent interference':'Stationary |ψ|²';
    $('quantum-equation-detail').textContent=describe(s.id);$('quantum-mode-label').textContent=modes[mode];
-   $('quantum-range').textContent='Display radius '+s.radius+' a₀ · tails omitted';
-   $('quantum-status').textContent=states.length+' analytic states · '+(isSlice()?'central cross-section':'deterministic field samples')+' · '+(s.id==='mix'?'relative phase':'global phase convention');
-   $('quantum-color-end').textContent=isPhase()?'Phase wraps 2π':'High density';
+   $('quantum-range').textContent=(isSurface()?'Mesh half-window ':'Display radius ')+s.radius+' a₀ · tails omitted';
+   $('quantum-status').textContent=states.length+' analytic states · '+(isSurface()?'numerical constant-density surface':isSlice()?'central cross-section':'deterministic field samples')+' · '+(s.id==='mix'?'relative phase · surface unavailable':'global phase convention');
+   $('quantum-color-start').textContent=isSurface()?'Constant density':'Low density';
+   $('quantum-color-end').textContent=isPhase()?'Phase wraps 2π':isSurface()?'Lighting only':'High density';
    $('quantum-color-scale').style.background=isPhase()?'linear-gradient(90deg,#58e4f3,#7476f8,#e26dcf,#ffbb63,#7dedb2,#58e4f3)':'linear-gradient(90deg,#0e2944,#3e91dc,#98f0d1)';
    canvas.setAttribute('aria-label',s.name+' '+modes[mode]+'. Hydrogenic probability field, not paths. Rotate with arrow keys.');
-   const u=quantumURL(location.href,s.id,mode);history.replaceState(null,'',u);u.hash='quantum';$('quantum-share').href=u.href;updateDial();draw();
+   const u=quantumURL(location.href,s.id,mode);u.searchParams.set('qlevel',String(level));history.replaceState(null,'',u);u.hash='quantum';$('quantum-share').href=u.href;updateDial();draw();
   }
   function rotate(dx,dy){yaw=(yaw+dx)%TAU;pitch=(pitch+dy)%TAU;draw()}
   select.addEventListener('change',()=>{s=stateFor(select.value);theta=0;refreshState()});
-  modeSelect.addEventListener('change',()=>{mode=Object.hasOwn(modes,modeSelect.value)?modeSelect.value:'phase-cloud';refreshState()});
+  modeSelect.addEventListener('change',()=>{mode=Object.hasOwn(modes,modeSelect.value)?modeSelect.value:'phase-surface';refreshState()});
+  levelDial.addEventListener('input',()=>{const next=Number(levelDial.value);if(!isSurface()||!Number.isFinite(next))return;level=next;if(pendingLevel)cancelAnimationFrame(pendingLevel);pendingLevel=requestAnimationFrame(()=>{pendingLevel=0;refreshState()});});
   dial.addEventListener('input',()=>{setPlaying(false);theta=Number(dial.value)*Math.PI/180;$('quantum-phase-output').textContent=(theta/TAU).toFixed(2)+' turn';draw()});
   play.addEventListener('click',()=>setPlaying(!playing));
   reset.addEventListener('click',()=>{setPlaying(false);yaw=initYaw;pitch=initPitch;theta=0;updateDial();draw()});
@@ -97,7 +128,7 @@ export function initQuantum(){
   refreshState();setPlaying(!rm.matches);
  }catch(e){
   $('quantum-status').textContent='Interactive renderer unavailable; analytic source and evidence boundary remain available.';
-  for(const el of [select,modeSelect,dial,play,reset,...turns])el.disabled=true;
+  for(const el of [select,modeSelect,dial,play,reset,levelDial,...turns])el.disabled=true;
  }
 }
 initQuantum();

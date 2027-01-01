@@ -24,4 +24,4 @@ jobs:
       - name: Verify exact Pages atlas snapshot and offline model
         run: |
           python3 checks/generate_site_snapshot.py
-          node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs
+          node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs docs/quantum-surface.test.mjs
