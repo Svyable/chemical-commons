@@ -12,3 +12,8 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:560px){#chart text,#chart .axis-title{font-size:23px}#chart .selection-label{font-size:24px}}
+
+/* Compact project navigation; keep links readable and touch-friendly. */
+footer .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;max-width:100%;min-width:0}
+footer .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;color:inherit;text-decoration:underline;text-underline-offset:.18em}
+footer .project-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

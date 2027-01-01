@@ -10,7 +10,10 @@ try{
    await page.goto(process.env.BASE_URL);
    assert.equal(await page.title(),'Chemical Commons · Svyable');
    assert.match(await page.locator('.brand').textContent(),/Chemical\s*Commons/);
-   assert.equal(await page.locator('footer a').getAttribute('href'),'https://github.com/Svyable/chemical-commons');
+   const links=page.locator('footer .project-links a');
+   assert.deepEqual(await links.allTextContents(),['Source','Sven Hardy Benson','Explore the Svyable galaxy']);
+   assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.href)),['https://github.com/Svyable/chemical-commons','https://github.com/Svyable','https://svyable.github.io/LibLib/galaxy/']);
+   assert.ok(await links.evaluateAll(nodes=>nodes.every(a=>a.getBoundingClientRect().height>=44)));
    assert.equal(await page.locator('a[href*="github.com/Svyable/anticancer-molecules-82"]').count(),0);
    await page.getByText('1,295,297,588,128',{exact:true}).first().waitFor();
    assert.equal(await page.locator('#exact').textContent(),'1,295,297,588,128');
