@@ -21,6 +21,12 @@ const molecules=async(page)=>{
  const share=new URL(await page.locator('#molecular-share').getAttribute('href'));
  assert.equal(share.searchParams.get('molecule'),'2519');assert.equal(share.hash,'#molecules');assert.equal(share.searchParams.get('n'),'64');
  await select.selectOption('297');assert.equal(await view.locator('[data-atom]').count(),5);
+ assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
+ await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Å from tabulated coordinates/);
+ await select.selectOption('962');await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/0\.9578 Å/);
+ await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
+ await page.locator('#molecular-geometry').selectOption('reference');await select.selectOption('702');await page.locator('#molecular-inspect').selectOption('b2');assert.match(await page.locator('#molecular-readout').textContent(),/NIST C1–H5: 1\.0980 Å/);
+ await select.selectOption('297');
  await view.scrollIntoViewIfNeeded();const box=await view.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
  await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.55,{steps:5});await page.mouse.up();
  assert.notEqual(await page.locator('#molecular-orientation').textContent(),'-17° / 10°');

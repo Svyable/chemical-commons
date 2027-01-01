@@ -32,12 +32,26 @@ candidates; methane and ethanol were independently checked against indexed
 PubChem identity pages. Water and caffeine also link the existing immutable
 identity pilot (caffeine's heavy vertices match its InChI connectivity).
 One SVG edge denotes connectivity, never bond multiplicity or a measured
-distance. Positions are original **dimensionless schematic layouts**, not
-experimental or computed conformers. Atom sizes and perspective are display
-choices. The public PUG REST 3D records could not be retrieved in this release;
+distance. The optional schematic mode uses original **dimensionless layouts**. Water,
+methane and ethanol also offer NIST CCCBDB Release 22 experimental-geometry
+reference positions as tabulated, derived from experimental geometry data,
+not direct atom images. Caffeine remains schematic only. Atom sizes, zoom,
+and perspective are display choices; the three geometries use different
+normalized view scales. The public PUG REST 3D records could not be retrieved in this release;
 no coordinates from PubChem are represented as retrieved. See the official
 [PubChem3D description](https://pubchem.ncbi.nlm.nih.gov/docs/pubchem3d).
-No runtime external requests or new clinical, chemical-performance, or legal
+A bond readout in reference mode computes the Cartesian distance in Å from
+rounded coordinates, validated against all 14 corresponding NIST matrix
+entries. Source links: [water](https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185),
+[methane](https://cccbdb.nist.gov/expgeom2x.asp?casno=74828),
+[ethanol](https://cccbdb.nist.gov/expgeom2x.asp?casno=64175). Ethanol atom labels
+are mapped explicitly: graph vertices 1–9 correspond to NIST C1, C2, O3,
+H5, H6, H7, H8, H9, H4. NIST's internal-coordinate list gives C1–H5 1.088
+and C1–H6 1.098 Å, whereas its Cartesian rows and distance matrix give
+1.0980 and 1.0880 respectively; we use the latter and retain the discrepancy.
+No source correction or inferred error in the original paper. A reference
+mode deep link includes `geometry=reference`; `geometry=schematic` suppresses
+all physical distances. No runtime external requests or new clinical, chemical-performance, or legal
 inferences. The separate exact count atlas and hard graph caps are unchanged.
 Use `?molecule=2519#molecules` to select caffeine, keyboard arrows, rotation
 buttons, pointer drag, or the atom/edge selector; reset restores the starting
