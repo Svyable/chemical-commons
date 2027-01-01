@@ -1,6 +1,6 @@
-# Public evidence registry (v1)
+# Chemical Commons public evidence registry (v1)
 
-`records.json` starts empty. Add a public metadata record only after actual rights and provenance review. `schema.json` describes record fields; `python3 checks/verify_registry.py --self-test` exercises an additional policy checker. A successful check means the metadata is internally consistent, not that a right, license, experimental claim, or clinical benefit has been independently verified.
+`records.json` starts empty. The original cancer-research evidence schema and `OCR-` identifiers are retained for compatibility; the project rename does not redefine existing records, evidence tiers or release permissions. Add a public metadata record only after actual rights and provenance review. `schema.json` describes record fields; `python3 checks/verify_registry.py --self-test` exercises an additional policy checker. A successful check means the metadata is internally consistent, not that a right, license, experimental claim, or clinical benefit has been independently verified.
 
 No new chemical structures or patient data belong in this metadata file. Public identifiers may link to rights-cleared reference records. A future structure release is a separate, deliberately reviewed publication action. Each released data record carries its applicable license or terms; never relicense third-party scientific content without rights. Original checker code is licensed under `LICENSE-CODE`.
 

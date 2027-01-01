@@ -8,6 +8,10 @@ try{
   const page=await browser.newPage({viewport:{width,height:920}});
   try{
    await page.goto(process.env.BASE_URL);
+   assert.equal(await page.title(),'Chemical Commons · Svyable');
+   assert.match(await page.locator('.brand').textContent(),/Chemical\s*Commons/);
+   assert.equal(await page.locator('footer a').getAttribute('href'),'https://github.com/Svyable/chemical-commons');
+   assert.equal(await page.locator('a[href*="github.com/Svyable/anticancer-molecules-82"]').count(),0);
    await page.getByText('1,295,297,588,128',{exact:true}).first().waitFor();
    assert.equal(await page.locator('#exact').textContent(),'1,295,297,588,128');
    assert.equal(await page.locator('#cumulative').textContent(),'2,095,006,768,949');

@@ -1,4 +1,4 @@
-# Open Chemical Space Commons
+# Chemical Commons: bounded chemical-space model
 
 **Founding scope, 1 January 2027.** An open, source-linked registry of public chemical knowledge, built for public access and reproducible discovery. This broader track is separate from the cancer evidence ledger; it owns no candidate inventory and begins with zero newly disclosed molecular structures. Its objective is to improve discoverability and reduce avoidable duplicate claims through documented public disclosures, not to guarantee that every molecule or application is patent-free.
 

@@ -1,8 +1,14 @@
-# Open cancer research: evidence before novelty
+# Chemical Commons
 
-**Founding charter — proposed operating policy, not a patent instrument or a clinical claim.**
+**Open, source-linked chemical knowledge and bounded mathematical graph space.**
 
-This project is for reproducible, openly accessible research into cancer treatment resistance. Its purpose is to enable qualified researchers to test useful hypotheses and share both successful and unsuccessful results. A new chemical structure, docking score, registry absence or formal mathematical proof is not evidence of treatment efficacy.
+Explore the [interactive atlas](https://svyable.github.io/chemical-commons/) and [chemical-space model and source catalog](chemical-space/). The Commons counts exact classes within explicitly bounded graph models and records provenance, uncertainty and research evidence. Counts are not a database of released structures, experimental discoveries or patent clearance.
+
+## Founding charter: open cancer research
+
+**Proposed operating policy, not a patent instrument or a clinical claim.**
+
+The founding cancer-research track is for reproducible, openly accessible research into cancer treatment resistance. Its purpose is to enable qualified researchers to test useful hypotheses and share both successful and unsuccessful results. A new chemical structure, docking score, registry absence or formal mathematical proof is not evidence of treatment efficacy.
 
 ## Open access principles
 
@@ -15,7 +21,7 @@ This project is for reproducible, openly accessible research into cancer treatme
 
 ## Evidence ledger
 
-The project begins with **zero released candidate records**. The number in the repository name is a research aspiration, not a count of verified or active molecules.
+The project begins with **zero released candidate records**. The former repository name, `anticancer-molecules-82`, recorded an original research aspiration, not a count of verified or active molecules. Chemical Commons retains that founding track without claiming any released candidates.
 
 Use distinct evidence labels: `PROPOSED`, `COMPUTATIONAL`, `INDEPENDENTLY_REPRODUCED`, and `EXPERIMENTAL_EVIDENCE`. Separate mathematical verification, model prediction, assay evidence, and clinical evidence. Experimental claims require actual authorized source observations; a Lean theorem verifies a mathematical assertion under its assumptions, not a drug's performance. Incorrect, inconclusive, negative and retired results remain visible with corrections and provenance.
 
@@ -37,6 +43,6 @@ CancerLib provides the formal mathematics layer: [Svyable/CancerLib](https://git
 
 The charter is a starting point for discussion and independent legal/scientific review. No molecule structures, patient data, or experimental claims are published in this initial release.
 
-## Broader chemical-space commons
+## Chemical-space atlas and evidence model
 
-The [Open Chemical Space Commons](chemical-space/) is a separate, public source-linked track for defining and documenting bounded chemical spaces. It does not assert that the cancer program has an existing molecule inventory, that enumerated structures work, or that publication universally defeats patents.
+The [Chemical Commons model](chemical-space/) is the broader public, source-linked track for defining and documenting bounded chemical spaces, separate from the cancer evidence ledger. It does not assert that the cancer program has an existing molecule inventory, that enumerated structures work, or that publication universally defeats patents.

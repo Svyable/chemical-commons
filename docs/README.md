@@ -1,6 +1,6 @@
-# Open Chemical Space Commons site
+# Chemical Commons site
 
-GitHub Pages serves this directory directly (no build or third-party assets).
+The public atlas at [Chemical Commons](https://svyable.github.io/chemical-commons/) serves this directory directly (no build or third-party assets).
 The atlas data is generated from exact pinned original Python scripts at
 bfce596eadfa30400c6e76ffb60a7dc47fd9cfe2. The generator emits counts through
 64 as decimal strings and only 13 generic connectivity diagrams through
