@@ -12,7 +12,7 @@ Run these offline checks from the repository root:
 
 ```sh
 python3 checks/generate_site_snapshot.py
-node --test docs/model.test.mjs docs/molecular-model.test.mjs
+node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs
 # After serving docs/ locally, with Playwright Chromium installed:
 BASE_URL=http://127.0.0.1:8000/ node docs/browser.test.mjs
 ```
@@ -57,3 +57,30 @@ Use `?molecule=2519#molecules` to select caffeine, keyboard arrows, rotation
 buttons, pointer drag, or the atom/edge selector; reset restores the starting
 orientation. Unknown IDs fall back to water; an invalid manifest disables
 the interactive panel and retains an explicitly labeled static water diagram.
+
+## Quantum observatory
+
+The `#quantum` panel is the Z=1 Coulomb hydrogen Schrödinger model, all 14
+complex basis eigenfunctions for principal quantum numbers 1, 2, 3 and a
+normalized coherent 1s + 2p(m=+1) mixture. Coordinates are in Bohr-radius
+units; ψ̃=a₀³⁄²ψ and |ψ̃|² integrates to one over dimensionless volume. The
+cloud samples the field on a deterministic finite Cartesian grid and uses
+nonlinear brightness relative to a fixed per-state sampled density scale;
+the two-state mixture uses a triangle-inequality cap. Slices are planes
+through the nucleus. Neither display constitutes observations, electron
+trajectories, a full molecular electronic structure, or a physical color.
+The chosen finite view radius omits the distant tails. In a stationary
+state global phase changes only the hue, not the probability density.
+The mixture's dial represents the relative phase (E₂−E₁)t/ħ; it is not
+elapsed laboratory time. Playback pauses offscreen or for reduced motion;
+keyboard and pointer rotation, manual phase scrub and deep links are local.
+The formulas are the classical normalized hydrogen radial functions and
+complex spherical harmonics with a fixed phase convention. See
+[Fitzpatrick](https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_(Fitzpatrick)/08%3A_Central_Potentials/8.03%3A_Hydrogen_Atom)
+and [OpenStax](https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_III_-_Optics_and_Modern_Physics/8%3A_Atomic_Structure/8.02%3A_The_Hydrogen_Atom).
+No source code or figures copied. Native numerical tests cover nodes,
+azimuthal symmetry, stationary phase invariance, interference periodicity,
+and controlled three-dimensional normalization quadrature (radius 75a₀,
+500 radial Simpson steps, 24 cos-polar Simpson steps, 12 azimuth samples,
+tolerance 0.002). These are numerical regressions of the formulas, not an
+independent proof of the Schrödinger equation or an experimental validation.
