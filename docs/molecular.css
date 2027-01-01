@@ -1,0 +1,24 @@
+
+/* Molecular observatory: local SVG planetarium, no runtime network or animation. */
+.molecular-observatory{position:relative;background:linear-gradient(140deg,#17253e 0%,#101a2b 48%,#142038 100%);border-color:#465679}
+.molecular-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.molecular-stage{min-width:0;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at center,#243f60 0%,#14223c 42%,#0a1122 82%);border:1px solid #506587;border-radius:20px;padding:12px;box-shadow:inset 0 0 48px #080d1a;overflow:hidden}
+.molecular-top,.molecular-bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:#afc9de;font:10px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.molecular-mark{color:var(--mint);letter-spacing:.14em}
+#molecular-view{display:block;width:100%;height:auto;aspect-ratio:6/5;touch-action:none;cursor:grab;user-select:none}
+#molecular-view:active{cursor:grabbing}#molecular-view:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
+.molecular-console{display:grid;gap:9px;min-width:0}.molecular-console label{color:var(--muted);font-size:12px;font-weight:700}
+.molecular-console select,.molecular-controls button{min-height:44px;background:#0c1423;border:1px solid #465679;border-radius:9px;padding:8px 12px;color:var(--text);min-width:0}
+.molecular-console select{width:100%}.molecular-controls{display:flex;flex-wrap:wrap;gap:6px}.molecular-controls button{flex:1 0 44px}.molecular-controls button:hover{border-color:var(--mint)}
+.molecular-formula{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:clamp(20px,2.5vw,32px);letter-spacing:-.04em}
+.molecular-formula span{color:var(--mint);font-variant-numeric:tabular-nums}
+.molecular-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.molecular-metrics div{display:grid;gap:1px;background:#0c1423;border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}
+.molecular-metrics b{font:700 clamp(16px,2vw,24px)/1.2 ui-monospace,monospace;color:var(--text)}
+.molecular-metrics span{font-size:11px;color:var(--muted)}
+.molecular-toggle{display:flex;align-items:center;min-height:44px;gap:8px}.molecular-toggle input{width:20px;height:20px;accent-color:var(--mint)}
+.molecular-readout{padding:10px;border:1px solid #465679;background:#0a1527;border-radius:9px;min-height:62px;margin:0;color:var(--text);font-size:13px}
+.molecular-legend{display:flex;gap:14px;flex-wrap:wrap}.molecular-legend span{display:flex;align-items:center;gap:5px;color:var(--muted)}.molecular-legend span:before{content:'';background:var(--element);border-radius:100%;width:13px;height:13px;display:block}
+.molecular-source{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}.molecular-source strong{color:var(--gold)}.molecular-source p{margin:6px 0}.molecular-source a,#molecular-share{display:inline-flex;align-items:center;min-height:44px;margin-right:8px}
+@media(max-width:740px){.molecular-grid{grid-template-columns:1fr}.molecular-stage{padding:9px}.molecular-top,.molecular-bottom{font-size:9px}.molecular-grid>*{min-width:0}}
+@media(prefers-reduced-motion:reduce){.molecular-observatory *{animation:none!important;transition:none!important}}
