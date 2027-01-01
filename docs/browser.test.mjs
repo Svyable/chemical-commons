@@ -62,7 +62,7 @@ const molecules=async(page)=>{
  await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
  await page.locator('#molecular-geometry').selectOption('reference');await select.selectOption('702');await page.locator('#molecular-inspect').selectOption('b2');assert.match(await page.locator('#molecular-readout').textContent(),/NIST C1–H5: 1\.0980 Å/);
  // Expanded catalog: evidence-backed and schematic modes must remain distinct.
- assert.equal(await select.locator('option').count(),48);
+ assert.equal(await select.locator('option').count(),64);
  await select.selectOption('947');assert.equal(await view.locator('[data-atom]').count(),2);
  assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
  await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/1\.0976 Å/);
@@ -116,6 +116,21 @@ const molecules=async(page)=>{
  const batch3Share=new URL(await page.locator('#molecular-share').getAttribute('href'));assert.equal(batch3Share.searchParams.get('molecule'),'284');
  await page.goto(batch3Share.href);await page.getByText('Formic acid',{exact:true}).first().waitFor();
  assert.equal(await page.locator('#molecular-cid').textContent(),'284');
+ // Fourth cohort: separately sourced reference geometry versus schematic.
+ await select.selectOption('8857');assert.equal(await page.locator('#molecular-name').textContent(),'Ethyl acetate');
+ assert.equal(await page.locator('#molecular-formula').textContent(),'C₄H₈O₂');
+ assert.equal(await view.locator('[data-atom]').count(),14);assert.equal(await view.locator('[data-edge]').count(),13);
+ assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
+ assert.equal(await page.locator('#molecular-geometry-paper').getAttribute('href'),'https://doi.org/10.1007/978-3-642-45748-7');
+ assert.match(await page.locator('#molecular-geometry-note').textContent(),/dihedrals assumed/);
+ await page.locator('#molecular-inspect').selectOption('b1');assert.match(await page.locator('#molecular-readout').textContent(),/1\.4480 Å/);
+ await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b1');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
+ await select.selectOption('2345');assert.equal(await view.locator('[data-atom]').count(),28);assert.equal(await view.locator('[data-edge]').count(),29);
+ assert.ok(await page.locator('#molecular-geometry').isDisabled());
+ await page.locator('#molecular-hydrogen').uncheck();assert.equal(await view.locator('[data-atom]').count(),16);await page.locator('#molecular-hydrogen').check();
+ const batch4Share=new URL(await page.locator('#molecular-share').getAttribute('href'));assert.equal(batch4Share.searchParams.get('molecule'),'2345');
+ await page.goto(batch4Share.href);await page.getByText('Benzyl benzoate',{exact:true}).first().waitFor();
+ assert.equal(await page.locator('#molecular-cid').textContent(),'2345');
  await select.selectOption('297');
  await view.scrollIntoViewIfNeeded();const box=await view.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
  await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.55,{steps:5});await page.mouse.up();

@@ -4,6 +4,7 @@ import geometries from './molecular-geometry.mjs';
 import batch1 from './molecular-reference-batch1.mjs';
 import batch2 from './molecular-reference-batch2.mjs';
 import batch3 from './molecular-reference-batch3.mjs';
+import batch4 from './molecular-reference-batch4.mjs';
 const pilot='https://github.com/Svyable/chemical-commons/blob/08451381a7dcae7c8c7710929338e48729251f06/chemical-space/reference-identities.json';
 const make=(cid,name,formula,atoms,bonds,identityBasis)=>({
   cid:String(cid),name,formula,atoms,bonds,identityBasis,
@@ -31,4 +32,4 @@ const records=[
 ];
 // For caffeine, heavy vertex order follows the pinned InChI connectivity 1–14.
 // Each edge means adjacency, not valence, bond multiplicity or aromaticity.
-export default [...records,...batch1,...batch2,...batch3];
+export default [...records,...batch1,...batch2,...batch3,...batch4];
