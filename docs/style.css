@@ -17,3 +17,10 @@
 footer .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;max-width:100%;min-width:0}
 footer .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;color:inherit;text-decoration:underline;text-underline-offset:.18em}
 footer .project-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* A one-shot, conceptual graph-edge illumination; no chemical dynamics claim. */
+.logo{display:grid;place-items:center;width:44px;height:44px;padding:0;flex:0 0 44px}
+.logo svg{display:block;max-width:100%;height:auto}
+.logo-bond,.atlas-bond{opacity:0;stroke-dasharray:18 100;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.logo-bond,.atlas-bond{animation:graph-bond-trace 4.4s ease-in-out 1}@keyframes graph-bond-trace{0%{opacity:0;stroke-dashoffset:18}20%{opacity:.9}78%{opacity:.8}100%{opacity:0;stroke-dashoffset:-100}}}
+@media(prefers-reduced-motion:reduce){.logo-bond,.atlas-bond{animation:none;opacity:0}}

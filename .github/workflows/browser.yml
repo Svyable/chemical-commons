@@ -1,0 +1,32 @@
+name: Chemical Commons browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/workflows/browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Run existing atlas browser test and reduced-motion checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory docs >/tmp/commons-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          export BASE_URL=http://127.0.0.1:8000/
+          node docs/browser.test.mjs
