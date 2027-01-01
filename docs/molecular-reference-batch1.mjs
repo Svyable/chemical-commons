@@ -222,7 +222,7 @@ function hydrogenPosition(atoms,bonds,parent){
  }
  return ['H',Number((x+.82*Math.cos(best)).toFixed(6)),Number((y+.82*Math.sin(best)).toFixed(6)),0];
 }
-function make(r){
+export function make(r){
  const formula=r.inchi.split('/')[1],heavy=elementsOf(formula).filter(e=>e!=='H');
  const atoms=heavy.map((e,i)=>[e,...r.layout[i],0]);
  const bonds=r.heavyEdges.map(e=>e.map(i=>i-1));
