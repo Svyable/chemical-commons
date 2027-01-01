@@ -62,7 +62,7 @@ const molecules=async(page)=>{
  await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
  await page.locator('#molecular-geometry').selectOption('reference');await select.selectOption('702');await page.locator('#molecular-inspect').selectOption('b2');assert.match(await page.locator('#molecular-readout').textContent(),/NIST C1–H5: 1\.0980 Å/);
  // Expanded catalog: evidence-backed and schematic modes must remain distinct.
- assert.equal(await select.locator('option').count(),64);
+ assert.equal(await select.locator('option').count(),82);
  await select.selectOption('947');assert.equal(await view.locator('[data-atom]').count(),2);
  assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
  await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/1\.0976 Å/);
@@ -131,6 +131,24 @@ const molecules=async(page)=>{
  const batch4Share=new URL(await page.locator('#molecular-share').getAttribute('href'));assert.equal(batch4Share.searchParams.get('molecule'),'2345');
  await page.goto(batch4Share.href);await page.getByText('Benzyl benzoate',{exact:true}).first().waitFor();
  assert.equal(await page.locator('#molecular-cid').textContent(),'2345');
+ // Concluding cohort: long-chain and fused-ring schematics plus a cited reference.
+ await select.selectOption('5281');assert.equal(await page.locator('#molecular-name').textContent(),'Stearic acid');
+ assert.equal(await view.locator('[data-atom]').count(),56);assert.equal(await view.locator('[data-edge]').count(),55);
+ assert.ok(await page.locator('#molecular-geometry').isDisabled());
+ await page.locator('#molecular-hydrogen').uncheck();assert.equal(await view.locator('[data-atom]').count(),20);assert.equal(await view.locator('[data-edge]').count(),19);await page.locator('#molecular-hydrogen').check();
+ await select.selectOption('5280343');assert.equal(await page.locator('#molecular-formula').textContent(),'C₁₅H₁₀O₇');
+ assert.equal(await view.locator('[data-atom]').count(),32);assert.equal(await view.locator('[data-edge]').count(),34);
+ assert.equal(await page.locator('#molecular-basis').getAttribute('href'),'https://webbook.nist.gov/cgi/cbook.cgi?ID=C117395');
+ await select.selectOption('178');assert.equal(await page.locator('#molecular-name').textContent(),'Acetamide');
+ assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
+ assert.equal(await view.locator('[data-atom]').count(),9);assert.equal(await view.locator('[data-edge]').count(),8);
+ assert.equal(await page.locator('#molecular-geometry-paper').getAttribute('href'),'https://doi.org/10.1246/bcsj.46.3048');
+ await page.locator('#molecular-inspect').selectOption('b1');assert.match(await page.locator('#molecular-readout').textContent(),/1\.3800 Å/);
+ await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b1');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
+ const batch5Share=new URL(await page.locator('#molecular-share').getAttribute('href'));assert.equal(batch5Share.searchParams.get('molecule'),'178');
+ await page.goto(batch5Share.href);await page.getByText('Acetamide',{exact:true}).first().waitFor();
+ assert.equal(await page.locator('#molecular-cid').textContent(),'178');
+ assert.equal(await page.locator('#molecular-geometry').inputValue(),'schematic');
  await select.selectOption('297');
  await view.scrollIntoViewIfNeeded();const box=await view.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
  await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.55,{steps:5});await page.mouse.up();
