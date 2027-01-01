@@ -36,3 +36,7 @@ CancerLib provides the formal mathematics layer: [Svyable/CancerLib](https://git
 - [CC0 scope](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
 
 The charter is a starting point for discussion and independent legal/scientific review. No molecule structures, patient data, or experimental claims are published in this initial release.
+
+## Broader chemical-space commons
+
+The [Open Chemical Space Commons](chemical-space/) is a separate, public source-linked track for defining and documenting bounded chemical spaces. It does not assert that the cancer program has an existing molecule inventory, that enumerated structures work, or that publication universally defeats patents.

@@ -1,0 +1,101 @@
+{
+  "schema": "open-chemical-space-public-source-index-v1",
+  "observed": "2027-01-01",
+  "scope": "Bibliographic source links only; zero new structures and zero imported structure rows. Counts are source-reported, nonadditive and not patent status.",
+  "sources": [
+    {
+      "id": "gdb11",
+      "name": "GDB-11",
+      "publisher": "University of Bern, Reymond group",
+      "link": "https://gdb.unibe.ch/downloads/",
+      "scope": "Bounded enumerated graph-based small molecule space",
+      "reportedStructures": 26400000,
+      "countKind": "published rounded structures excluding stereo expansion",
+      "ingestion": "link-only",
+      "rights": "Restricted bulk redistribution; no database download or copying for this project."
+    },
+    {
+      "id": "gdb13",
+      "name": "GDB-13",
+      "publisher": "University of Bern, Reymond group",
+      "link": "https://gdb.unibe.ch/downloads/",
+      "scope": "Bounded enumeration",
+      "reportedStructures": 977468314,
+      "countKind": "source reported",
+      "ingestion": "link-only",
+      "rights": "Restricted bulk redistribution; no dataset imported."
+    },
+    {
+      "id": "gdb17",
+      "name": "GDB-17",
+      "publisher": "University of Bern, Reymond group",
+      "link": "https://gdb.unibe.ch/downloads/",
+      "publication": "https://doi.org/10.1021/ci300415d",
+      "scope": "Bounded enumeration; public subset differs from complete enumeration",
+      "reportedStructures": 166400000000,
+      "countKind": "published rounded enumeration; not downloaded",
+      "ingestion": "link-only",
+      "rights": "Source terms require express written permission for database or large portions and constrain patent-related use. No database copied."
+    },
+    {
+      "id": "gdb20",
+      "name": "GDB-20",
+      "publisher": "University of Bern, Reymond group",
+      "link": "https://gdb.unibe.ch/downloads/",
+      "scope": "Sampled subset of estimated bounded chemical space, not complete enumeration",
+      "reportedStructures": 12092137338,
+      "countKind": "source-reported subset",
+      "estimatedSpace": 32000000000000,
+      "ingestion": "link-only",
+      "rights": "Restricted bulk redistribution; no data copied."
+    },
+    {
+      "id": "pubchem",
+      "name": "PubChem",
+      "publisher": "NCBI/NIH",
+      "link": "https://pubchem.ncbi.nlm.nih.gov/docs/downloads",
+      "scope": "Standardized contributed compound, substance and assay records",
+      "reportedStructures": null,
+      "countKind": "not counted in this index",
+      "ingestion": "link-only",
+      "rights": "Check record-level and contributing-source licenses before copying. Public access is not uniform permission."
+    },
+    {
+      "id": "surechembl",
+      "name": "SureChEMBL",
+      "publisher": "EMBL-EBI",
+      "link": "https://www.surechembl.org/",
+      "bulkDocumentation": "https://www.ebi.ac.uk/about/news/updates-from-data-resources/surechembl-2-0-is-here/",
+      "scope": "Patent-compound mapping; extracted mentions not necessarily claims",
+      "reportedStructures": null,
+      "countKind": "not counted",
+      "ingestion": "link-only",
+      "rights": "Inspect exact current release and source rights prior to ingestion."
+    },
+    {
+      "id": "chembl",
+      "name": "ChEMBL",
+      "publisher": "EMBL-EBI",
+      "link": "https://www.ebi.ac.uk/chembl/",
+      "publication": "https://doi.org/10.1093/nar/gkad1004",
+      "scope": "Curated chemical and bioactivity evidence",
+      "reportedStructures": null,
+      "countKind": "not counted",
+      "ingestion": "link-only",
+      "rights": "Check release-level license and preserve applicable attribution/share-alike; no uploaded data."
+    },
+    {
+      "id": "patentscope",
+      "name": "PATENTSCOPE",
+      "publisher": "WIPO",
+      "link": "https://www.wipo.int/en/web/patentscope/",
+      "structureSearch": "https://www.wipo.int/en/web/patentscope/w/news/2016/news_0008",
+      "markushSearch": "https://www.wipo.int/en/web/patentscope/w/news/2021/news_0006",
+      "scope": "Patent text, structures and Markush search; no automatic claim scope or freedom-to-operate decision",
+      "reportedStructures": null,
+      "countKind": "not counted",
+      "ingestion": "link-only",
+      "rights": "Search service; no scraped patent database or licensed Markush data redistributed."
+    }
+  ]
+}
