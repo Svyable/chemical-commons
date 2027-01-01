@@ -1,9 +1,9 @@
 name: Open research registry checks
 on:
   push:
-    paths: [ 'registry/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
+    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
   pull_request:
-    paths: [ 'registry/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
+    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,8 @@ jobs:
           persist-credentials: false
       - name: Check registry and synthetic controls
         run: python3 checks/verify_registry.py --self-test
+      - name: Check bounded graph enumeration and count-only recurrence
+        run: |
+          python3 chemical-space/generate_quartic_trees.py --self-test
+          python3 chemical-space/count_quartic_trees.py --self-test
+          PYTHONPATH=chemical-space python3 -c 'from generate_quartic_trees import manifest; from count_quartic_trees import class_counts; assert [p["count"] for p in manifest(16)["partitions"]] == class_counts(16)'

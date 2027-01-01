@@ -117,3 +117,52 @@ historical attribution are sourced factual mathematics; no external dataset
 has been copied. Future scope changes, e.g. cycles, atom labels, charges,
 multiple bonds or stereochemistry, require separate safety, scientific and
 identity-model review; the current program deliberately refuses those inputs.
+
+### Count-only extension (no graph records emitted)
+
+The [exact count utility](count_quartic_trees.py) has default maximum size 36
+and a separate hard cap of 64. It never constructs or exports individual
+graph encodings. The graph-generator cap above remains 16.
+
+```sh
+python3 chemical-space/count_quartic_trees.py --self-test
+python3 chemical-space/count_quartic_trees.py --max-n 36
+```
+
+Let A(x) count a planted carbon branch, whose root has a reserved parent
+edge, hence at most three children. Let M_k(A) denote the ordinary
+generating function for unordered multisets of k such branches. The
+cycle-index formulas below are classical; put A_j = A(x^j):
+
+- M_0 = 1, M_1 = A.
+- M_2 = (A² + A_2)/2.
+- M_3 = (A³ + 3AA_2 + 2A_3)/6.
+- M_4 = (A⁴ + 6A²A_2 + 3A_2² + 8AA_3 + 6A_4)/24.
+
+Thus A = x sum_{k=0}³ M_k(A); multiplication by x makes each coefficient
+depend only on earlier coefficients. A vertex-rooted tree instead has
+up to four branches, giving V = x sum_{k=0}⁴ M_k(A). An undirected
+edge-rooted tree consists of an unordered pair of planted branches
+(M_2), and a directed edge-rooted tree consists of an ordered pair (A²).
+Tree dissymmetry gives U = V + M_2 − A² = V − (A² − A_2)/2.
+This is the generating-function count of the same graph classes above,
+not a new enumeration of molecular structures. See the classical sources
+[Rains–Sloane](https://ftp.gwdg.de/pub/misc/EMIS/journals/JIS/cayley.html)
+and [OEIS A000602](https://oeis.org/A000602).
+
+The implementation uses exact integer coefficient arithmetic, checking
+every division's remainder. The first 16 counts match the actual
+generator output. At exactly 36 carbon vertices the count is
+**1,295,297,588,128**; the total through size 36 is **2,095,006,768,949**.
+These are mathematically counted graph classes, not emitted, imported,
+characterized, novel, or rights-cleared records. The count-only JSON uses
+decimal strings to avoid losing precision in common JSON consumers.
+The size 64 cap is a deliberate finite computation limit, not a
+chemical or physical bound.
+
+Both utilities pass standard-library self-tests locally; the count-only
+test additionally checks seven independently recomputed prefixes, size
+35 and 36 reference counts, all 16 generator-model reference counts,
+and three invalid sizes. The existing registry metadata workflow is
+extended with a distinct self-test step; the prior registry step remains
+unchanged. No hosted result is asserted before it actually runs.
