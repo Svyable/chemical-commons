@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: 0BSD
-// Identity and connectivity reference only; positions are original dimensionless layout coordinates.
+// Identity and connectivity reference; the original schematic remains dimensionless.
+import geometries from './molecular-geometry.mjs';
 const pilot='https://github.com/Svyable/chemical-commons/blob/08451381a7dcae7c8c7710929338e48729251f06/chemical-space/reference-identities.json';
 const make=(cid,name,formula,atoms,bonds,identityBasis)=>({
   cid:String(cid),name,formula,atoms,bonds,identityBasis,
   source:'https://pubchem.ncbi.nlm.nih.gov/compound/'+cid,
-  coordinateKind:'schematic',units:null
+  coordinateKind:'schematic',units:null,geometry:geometries[String(cid)]??null
 });
 const records=[
   make(962,'Water','H2O',[['O',0,0,0],['H',-1,-1,0],['H',1,-1,0]],[[0,1],[0,2]],pilot),
