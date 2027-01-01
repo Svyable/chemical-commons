@@ -45,7 +45,7 @@ const molecules=async(page)=>{
  await page.locator('#molecular-geometry').selectOption('schematic');await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
  await page.locator('#molecular-geometry').selectOption('reference');await select.selectOption('702');await page.locator('#molecular-inspect').selectOption('b2');assert.match(await page.locator('#molecular-readout').textContent(),/NIST C1–H5: 1\.0980 Å/);
  // Expanded catalog: evidence-backed and schematic modes must remain distinct.
- assert.equal(await select.locator('option').count(),19);
+ assert.equal(await select.locator('option').count(),32);
  await select.selectOption('947');assert.equal(await view.locator('[data-atom]').count(),2);
  assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
  await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/1\.0976 Å/);
@@ -68,6 +68,21 @@ const molecules=async(page)=>{
  await page.goto(extraShare.href);await page.getByText('Glycine',{exact:true}).first().waitFor();
  assert.equal(await page.locator('#molecular-cid').textContent(),'750');
  assert.equal(await page.locator('#molecular-geometry').inputValue(),'schematic');
+ // Second cohort: actual source identities, still schematic.
+ await select.selectOption('190');assert.equal(await page.locator('#molecular-name').textContent(),'Adenine');
+ assert.equal(await page.locator('#molecular-formula').textContent(),'C₅H₅N₅');
+ assert.equal(await view.locator('[data-atom]').count(),15);assert.equal(await view.locator('[data-edge]').count(),16);
+ assert.ok(await page.locator('#molecular-geometry').isDisabled());
+ await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
+ await select.selectOption('222285');assert.equal(await view.locator('[data-atom]').count(),18);
+ await page.locator('#molecular-hydrogen').uncheck();assert.equal(await view.locator('[data-atom]').count(),8);await page.locator('#molecular-hydrogen').check();
+ await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/Adjacency only/);
+ assert.equal(await page.locator('#molecular-basis').getAttribute('href'),'https://webbook.nist.gov/cgi/cbook.cgi?ID=C149326');
+ await select.selectOption('525');assert.equal(await page.locator('#molecular-name').textContent(),'Malic acid (stereo unspecified)');
+ assert.equal(await select.locator('option[value="6912"]').count(),0);
+ const batch2Share=new URL(await page.locator('#molecular-share').getAttribute('href'));assert.equal(batch2Share.searchParams.get('molecule'),'525');
+ await page.goto(batch2Share.href);await page.getByText('Malic acid (stereo unspecified)',{exact:true}).first().waitFor();
+ assert.equal(await page.locator('#molecular-cid').textContent(),'525');
  await select.selectOption('297');
  await view.scrollIntoViewIfNeeded();const box=await view.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
  await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.55,{steps:5});await page.mouse.up();
