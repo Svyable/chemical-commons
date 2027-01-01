@@ -2,10 +2,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import records from './molecular-data.mjs';
+// The existing registry test entry point also executes the separate source-data controls.
+import './molecular-reference-batch1.test.mjs';
 import {validate,project,choose,selectionURL,formulaOf,displayGeometry,bondDistance} from './molecular-model.mjs';
-test('four evidence-labeled reference graphs and exact formula/count controls',()=>{
- assert.equal(validate(records).length,4);
- assert.deepEqual(records.map(m=>[m.cid,formulaOf(m.atoms),m.atoms.length,m.bonds.length]),
+test('19 reference graphs, preserving the original four exact formula/count controls',()=>{
+ assert.equal(validate(records).length,19);
+ assert.equal(records.filter(m=>m.geometry).length,6);
+ assert.deepEqual(records.slice(0,4).map(m=>[m.cid,formulaOf(m.atoms),m.atoms.length,m.bonds.length]),
   [['962','H2O',3,2],['297','CH4',5,4],['702','C2H6O',9,8],['2519','C8H10N4O2',24,25]]);
  assert.ok(records.every(m=>m.coordinateKind==='schematic'&&m.units===null));
  // Pinned caffeine InChI 1–14 heavy connectivity, independent explicit check.
@@ -38,7 +41,7 @@ test('selection link preserves original atlas query and hash; unknown fallback d
 });
 
 test('NIST source coordinate rows match all 14 bond reference lengths',()=>{
- const g=records.filter(m=>m.geometry);assert.equal(g.length,3);
+ const g=records.slice(0,4).filter(m=>m.geometry);assert.equal(g.length,3);
  assert.deepEqual(g.map(m=>m.geometry.source),['https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185','https://cccbdb.nist.gov/expgeom2x.asp?casno=74828','https://cccbdb.nist.gov/expgeom2x.asp?casno=64175']);
  assert.deepEqual(g.map(m=>m.geometry.labels),[['O1','H2','H3'],['C1','H2','H3','H4','H5'],['C1','C2','O3','H5','H6','H7','H8','H9','H4']]);
  for(const m of g){assert.equal(displayGeometry(m,'reference').units,'angstrom');
