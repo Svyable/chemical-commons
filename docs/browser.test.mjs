@@ -2,13 +2,26 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 assert.ok(process.env.BASE_URL,'Set BASE_URL to a local static server of docs/');
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
+const motion=async (page)=>{
+ for(const selector of ['.logo-bond','.atlas-bond']){
+  const style=await page.locator(selector).evaluate(e=>{const c=getComputedStyle(e);return [c.animationName,c.animationDuration,c.animationIterationCount]});
+  assert.equal(style[0],'graph-bond-trace');assert.equal(style[2],'1');assert.ok(parseFloat(style[1])>0&&parseFloat(style[1])<5);
+ }
+ assert.ok(await page.locator('.brand .logo svg').isVisible());assert.ok(await page.locator('.orbit svg').isVisible());
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const selector of ['.logo-bond','.atlas-bond'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationName),'none');
+ assert.ok(await page.locator('.orbit svg').isVisible());
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await page.emulateMedia({reducedMotion:'no-preference'});
+};
 try{
  for(const width of [320,390,1280]){
-  const page=await browser.newPage({viewport:{width,height:920}});
+  const page=await browser.newPage({viewport:{width,height:920},reducedMotion:'no-preference'});
   try{
    await page.goto(process.env.BASE_URL);
    assert.equal(await page.title(),'Chemical Commons · Svyable');
+   await motion(page);
    assert.match(await page.locator('.brand').textContent(),/Chemical\s*Commons/);
    const links=page.locator('footer .project-links a');
    assert.deepEqual(await links.allTextContents(),['Source','Sven Hardy Benson','Explore the Svyable galaxy']);
