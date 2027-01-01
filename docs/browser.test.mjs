@@ -28,6 +28,14 @@ const quantum=async(page)=>{
  await page.locator('#quantum-play').click();assert.equal(await page.locator('#quantum-play').textContent(),'Pause');
  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Play phase'}).waitFor();await page.emulateMedia({reducedMotion:'no-preference'});
  const link=new URL(await page.locator('#quantum-share').getAttribute('href'));assert.equal(link.searchParams.get('orbital'),'mix');assert.equal(link.searchParams.get('qview'),'density-slice');assert.equal(link.searchParams.get('n'),'64');
+ await view.selectOption('spacetime');await page.locator('#quantum-reset').click();
+ assert.ok(await page.locator('#quantum-spacetime-strip').isVisible());assert.equal(await page.locator('[data-qframe] canvas').count(),3);
+ assert.equal(await page.locator('#quantum-coherent-value').textContent(),'35.19%');assert.equal(await page.locator('#quantum-incoherent-value').textContent(),'50.00%');
+ await dial.fill('180');assert.match(await page.locator('#quantum-time-value').textContent(),/4\.189 \/ 8\.378/);assert.equal(await page.locator('#quantum-coherent-value').textContent(),'64.81%');
+ assert.equal(await page.locator('#quantum-frame-1').textContent(),'τ 4.19');assert.notEqual(await page.locator('[data-qframe="0"] canvas').evaluate(c=>c.toDataURL()),await page.locator('[data-qframe="2"] canvas').evaluate(c=>c.toDataURL()));
+ await page.locator('[data-qframe="2"]').click();assert.match(await page.locator('#quantum-time-value').textContent(),/6\.283/);assert.equal(await page.locator('#quantum-coherent-value').textContent(),'50.00%');
+ await select.selectOption('2p:1');await dial.fill('180');assert.match(await page.locator('#quantum-time-value').textContent(),/12\.566 \/ 25\.133/);assert.equal(await page.locator('#quantum-coherent-value').textContent(),'50.00%');
+ await view.selectOption('density-cloud');assert.ok(await page.locator('#quantum-spacetime-strip').isHidden());
  await select.selectOption('3d:0');assert.match(await page.locator('#quantum-equation-detail').textContent(),/angular nodal cones/);
 };
 const molecules=async(page)=>{

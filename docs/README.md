@@ -12,7 +12,7 @@ Run these offline checks from the repository root:
 
 ```sh
 python3 checks/generate_site_snapshot.py
-node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs docs/quantum-surface.test.mjs
+node --test docs/model.test.mjs docs/molecular-model.test.mjs docs/quantum-model.test.mjs docs/quantum-surface.test.mjs docs/quantum-spacetime.test.mjs
 # After serving docs/ locally, with Playwright Chromium installed:
 BASE_URL=http://127.0.0.1:8000/ node docs/browser.test.mjs
 ```
@@ -104,3 +104,27 @@ argument. A coherent two-state mixture is not axisymmetric, so surface
 modes are disabled for it while existing cloud/slice modes remain.
 `?orbital=2p%3A1&qview=phase-surface&qlevel=55#quantum` is a shareable
 state and level link.
+
+### Spacetime snapshots and coherent interference
+
+Spacetime mode presents the actual three-dimensional analytic field as a
+phase-colored cloud plus synchronized projections at three sampled times.
+The fourth coordinate is time, not an additional spatial dimension.
+The dimensionless clock is τ=Ry·t/ħ, with Eₙ/Ry=−1/n². For an eigenstate
+the cycle phase is τ/n²; only global hue changes, while |ψ̃|² is time
+independent. For the coherent 1s+2p(m=+1) state the energy gap is 3Ry/4,
+so θ=3τ/4; a common 1s phase is removed for display and the relative
+phase evolves. Hue is the argument modulo 2π, undefined at zero amplitude.
+Each snapshot uses the same camera and fixed per-state density scale.
+The point locations are fixed deterministic subcell field samples, not
+observed electrons or linked particle trajectories; thumbnails use fewer
+samples. A fixed world-space analytic detector integrates x>0, independent
+of camera rotation. In the coherent mixture the interference term is
+−(x cos θ+y sin θ)exp(−3ρ/2)/(8π). Its integral on x>0 is
+−(4/27)cos θ, using the hemispherical angular factor π and radial
+integral 3!/(3/2)^4. Thus P(x>0)=1/2−(4/27)cos θ, ranging from
+19/54 to 35/54. The ideal incoherent equal mixture has exactly 1/2.
+Neither bar suggests a laboratory detector measurement. Native tests
+check independent hemispherical quadrature, the coherent density's
+world-frame rotation, stationary phase invariance, and the physical clock.
+`?orbital=mix&qview=spacetime#quantum` opens the coherent case.
