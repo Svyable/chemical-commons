@@ -3,6 +3,14 @@ import {validate,project,choose,selectionURL,colors,displayGeometry,bondDistance
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const make=(tag,attrs={},content)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;return e};
 function option(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o}
+// Older cached HTML does not have these optional labels. Preserve the
+// existing viewer in that case, and never display a count before validation.
+function updateCatalogCount(count=null){
+ const number=$('molecular-catalog-count'),caption=$('molecular-catalog-caption'),evidence=$('molecular-catalog-evidence');
+ if(number)number.textContent=count===null?'—':String(count);
+ if(caption)caption.textContent=(count===null?'Viewer references unavailable':'Current viewer references')+' · 12 original identity-pilot records';
+ if(evidence)evidence.textContent=count===null?'Current viewer catalog unavailable; no validated count.':count+' validated offline reference graphs.';
+}
 export async function initMolecules(){
  const svg=$('molecular-view'),select=$('molecular-select'),inspector=$('molecular-inspect'),hydrogen=$('molecular-hydrogen'),geometry=$('molecular-geometry');
  const orbit=[...document.querySelectorAll('[data-orbit]')], reset=$('molecular-reset');
@@ -81,7 +89,9 @@ export async function initMolecules(){
   svg.addEventListener('pointerup',e=>{if(!drag||!e.isPrimary)return;if(!drag.moved&&drag.pick){active=drag.pick;inspector.value=active;readout();draw()}drag=null;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)});
   const cancel=()=>{drag=null};svg.addEventListener('pointercancel',cancel);svg.addEventListener('lostpointercapture',cancel);
   refresh();
+  updateCatalogCount(records.length);
  }catch(e){
+  updateCatalogCount();
   $('molecular-status').textContent='Reference data unavailable or invalid; interactive view disabled.';
   $('molecular-mode').textContent='Static schematic fallback';
   for(const el of [select,inspector,hydrogen,geometry,reset,...orbit])el.disabled=true;

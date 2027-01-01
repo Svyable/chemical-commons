@@ -63,6 +63,9 @@ const molecules=async(page)=>{
  await page.locator('#molecular-geometry').selectOption('reference');await select.selectOption('702');await page.locator('#molecular-inspect').selectOption('b2');assert.match(await page.locator('#molecular-readout').textContent(),/NIST C1–H5: 1\.0980 Å/);
  // Expanded catalog: evidence-backed and schematic modes must remain distinct.
  assert.equal(await select.locator('option').count(),82);
+ assert.equal(await page.locator('#molecular-catalog-count').textContent(),String(await select.locator('option').count()));
+ assert.match(await page.locator('#molecular-catalog-caption').textContent(),/12 original identity-pilot records/);
+ assert.equal(await page.locator('#molecular-catalog-evidence').textContent(),'82 validated offline reference graphs.');
  await select.selectOption('947');assert.equal(await view.locator('[data-atom]').count(),2);
  assert.equal(await page.locator('#molecular-geometry').inputValue(),'reference');
  await page.locator('#molecular-inspect').selectOption('b0');assert.match(await page.locator('#molecular-readout').textContent(),/1\.0976 Å/);
@@ -159,12 +162,18 @@ const molecules=async(page)=>{
  await page.route('**/molecular-data.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export default []'}));
  await page.reload();await page.getByText('Reference data unavailable or invalid; interactive view disabled.',{exact:true}).waitFor();
  assert.ok(await page.locator('#molecular-select').isDisabled());
+ assert.equal(await page.locator('#molecular-catalog-count').textContent(),'—');
+ assert.match(await page.locator('#molecular-catalog-caption').textContent(),/Viewer references unavailable/);
+ assert.equal(await page.locator('#molecular-catalog-evidence').textContent(),'Current viewer catalog unavailable; no validated count.');
  assert.equal(await page.locator('#molecular-mode').textContent(),'Static schematic fallback');
  assert.equal(await page.locator('#exact-n').textContent(),'64');
  await page.unroute('**/molecular-data.mjs');
  await page.route('**/molecular-data.mjs',route=>route.fulfill({status:404,body:'Not found'}));
  await page.reload();await page.getByText('Reference data unavailable or invalid; interactive view disabled.',{exact:true}).waitFor();
  assert.ok(await page.locator('#molecular-select').isDisabled());
+ assert.equal(await page.locator('#molecular-catalog-count').textContent(),'—');
+ assert.match(await page.locator('#molecular-catalog-caption').textContent(),/Viewer references unavailable/);
+ assert.equal(await page.locator('#molecular-catalog-evidence').textContent(),'Current viewer catalog unavailable; no validated count.');
  await page.unroute('**/molecular-data.mjs');
 };
 const motion=async (page)=>{
