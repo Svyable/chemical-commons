@@ -3,6 +3,24 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 assert.ok(process.env.BASE_URL,'Set BASE_URL to a local static server of docs/');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
+const quantum=async(page)=>{
+ const select=page.locator('#quantum-state'),view=page.locator('#quantum-view'),canvas=page.locator('#quantum-canvas');
+ assert.equal(await select.locator('option').count(),15);
+ await select.selectOption('2p:1');assert.match(await page.locator('#quantum-equation-detail').textContent(),/Axial node/);
+ await view.selectOption('density-cloud');await canvas.scrollIntoViewIfNeeded();
+ const orient=await page.locator('#quantum-orientation').textContent();
+ await canvas.focus();await canvas.press('ArrowRight');assert.notEqual(await page.locator('#quantum-orientation').textContent(),orient);
+ await page.locator('#quantum-reset').click();assert.equal(await page.locator('#quantum-orientation').textContent(),orient);
+ assert.ok(await canvas.evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let bright=0;for(let i=0;i<d.length;i+=4)if(d[i+1]>130||d[i+2]>180)bright++;return bright>100}));
+ await select.selectOption('mix');assert.equal(await page.locator('#quantum-kind').textContent(),'Coherent interference');
+ await view.selectOption('density-slice');const before=await canvas.evaluate(c=>c.toDataURL());
+ const dial=page.locator('#quantum-phase');await dial.fill('180');assert.match(await page.locator('#quantum-phase-output').textContent(),/0.50 turn/);
+ assert.notEqual(await canvas.evaluate(c=>c.toDataURL()),before);
+ await page.locator('#quantum-play').click();assert.equal(await page.locator('#quantum-play').textContent(),'Pause');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Play phase'}).waitFor();await page.emulateMedia({reducedMotion:'no-preference'});
+ const link=new URL(await page.locator('#quantum-share').getAttribute('href'));assert.equal(link.searchParams.get('orbital'),'mix');assert.equal(link.searchParams.get('qview'),'density-slice');assert.equal(link.searchParams.get('n'),'64');
+ await select.selectOption('3d:0');assert.match(await page.locator('#quantum-equation-detail').textContent(),/angular nodal cones/);
+};
 const molecules=async(page)=>{
  const select=page.locator('#molecular-select'),view=page.locator('#molecular-view');
  await select.selectOption('2519');
@@ -92,6 +110,7 @@ try{
    assert.equal(await page.locator('#graph-status').textContent(),'Class 4 of 5 · 6 vertices · 5 edges');
    await page.locator('#explore summary').click();
    assert.equal(await page.locator('#data-table tr').count(),64);
+   await quantum(page);
    await molecules(page);
    const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
    assert.ok(d.s<=d.w,'Atlas overflow '+width+': '+JSON.stringify(d));
