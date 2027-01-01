@@ -35,3 +35,9 @@ For appropriate new public data, aim for permissive licensing on original materi
 ## First release
 
 Zero newly enumerated structures and zero imported database rows. The manifest below is a bibliographic source index, not evidence that all sources have been downloaded or are legally redistributable. The next practical milestone is rights-aware identity and evidence matching against documented public records, with a small benign reference benchmark and independently verified duplicate/error controls.
+
+## Initial identity pilot and scale target
+
+[12 public reference identities](reference-identities.json) are recorded separately from the eight source catalogs. Five exact string/identifier controls passed: two known enantiomer pairs have the same formula and the same first InChIKey block but distinct full keys; glucose and fructose have the same formula but distinct connectivity; a repeated CID counts once; and missing keys do not imply equality. These are public observations, not 12 new molecules or patent findings. An InChIKey is a hash and a useful lookup key, not a proof of identity in every chemical model.
+
+A trillion rights-cleared, model-valid unique records is an aspirational scale target, not a current count. At 50 bytes per explicit row, the raw lower planning estimate is 50 TB in decimal units; 100 bytes is 100 TB. Neither includes source evidence, indexing, compression costs or replica overhead. Prefer scoped, content-addressed partitions and reproducible manifests; count only released rows after validating canonical identity and deduplication. Keep these separate counters: public source catalogs, public reference identities, new model-generated candidates, independently reproduced records, experimental evidence, and claim-specific legal review. The actual current new-candidate count remains zero. Avoid reenumerating already published chemical space merely to inflate a total.

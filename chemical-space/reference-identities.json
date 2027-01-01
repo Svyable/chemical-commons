@@ -1,0 +1,165 @@
+{
+  "schema": "public-molecular-identity-reference-pilot-v1",
+  "sourceTerms": "https://pubchem.ncbi.nlm.nih.gov/docs/downloads",
+  "scope": "Twelve independently read public factual identifiers and source links. No source descriptions, data dumps, synthesis, therapeutic claims, newly generated candidate molecules, or legal determinations. Null=not captured in this pilot.",
+  "records": [
+    {
+      "id": "pubchem:962",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/962",
+      "name": "Water",
+      "formula": "H2O",
+      "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+      "inchi": null,
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:750",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/750",
+      "name": "Glycine",
+      "formula": "C2H5NO2",
+      "inchikey": "DHMQDGOQFOQNFH-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C2H5NO2/c3-1-2(4)5/h1,3H2,(H,4,5)",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:5950",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5950",
+      "name": "L-Alanine",
+      "formula": "C3H7NO2",
+      "inchikey": "QNAYBMKLOCPYGJ-REOHCLBHSA-N",
+      "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:71080",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/71080",
+      "name": "D-Alanine",
+      "formula": "C3H7NO2",
+      "inchikey": "QNAYBMKLOCPYGJ-UWTATZPHSA-N",
+      "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:107689",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/107689",
+      "name": "L-Lactic acid",
+      "formula": "C3H6O3",
+      "inchikey": "JVTAAEKCZFNVCJ-REOHCLBHSA-N",
+      "inchi": "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)/t2-/m0/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:61503",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/61503",
+      "name": "D-Lactic acid",
+      "formula": "C3H6O3",
+      "inchikey": "JVTAAEKCZFNVCJ-UWTATZPHSA-N",
+      "inchi": "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)/t2-/m1/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:311",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/311",
+      "name": "Citric acid",
+      "formula": "C6H8O7",
+      "inchikey": "KRKNYBCHXYNGOX-UHFFFAOYSA-N",
+      "inchi": null,
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:2519",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+      "name": "Caffeine",
+      "formula": "C8H10N4O2",
+      "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:5793",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5793",
+      "name": "D-Glucose",
+      "formula": "C6H12O6",
+      "inchikey": null,
+      "inchi": "InChI=1S/C6H12O6/c7-1-2-3(8)4(9)5(10)6(11)12-2/h2-11H,1H2/t2-,3-,4+,5-,6?",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:5984",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5984",
+      "name": "D-Fructose",
+      "formula": "C6H12O6",
+      "inchikey": "BJHIKXHVCXFQLS-UYFOZJQFSA-N",
+      "inchi": "InChI=1S/C6H12O6/c7-1-3(9)5(11)6(12)4(10)2-8/h3,5-9,11-12H,1-2H2/t3-,5-,6-/m1/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:5988",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5988",
+      "name": "Sucrose",
+      "formula": "C12H22O11",
+      "inchikey": null,
+      "inchi": "InChI=1S/C12H22O11/c13-1-4-6(16)8(18)9(19)11(21-4)23-12(3-15)10(20)7(17)5(2-14)22-12/h4-11,13-20H,1-3H2/t4-,5-,6-,7-,8+,9-,10+,11-,12+/m1/s1",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    },
+    {
+      "id": "pubchem:2244",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/2244",
+      "name": "Aspirin",
+      "formula": "C9H8O4",
+      "inchikey": null,
+      "inchi": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+      "observed": "2027-01-01",
+      "evidence": "public identity reference; no earliest-disclosure or patent finding"
+    }
+  ],
+  "controls": [
+    {
+      "name": "alanine stereo collision",
+      "a": 5950,
+      "b": 71080,
+      "expected": "same formula and InChIKey first block, different full InChIKey and whole InChI",
+      "observedResult": "PASS"
+    },
+    {
+      "name": "lactic-acid stereo collision",
+      "a": 107689,
+      "b": 61503,
+      "expected": "same formula and InChIKey first block, different full InChIKey and whole InChI",
+      "observedResult": "PASS"
+    },
+    {
+      "name": "glucose-fructose formula collision",
+      "a": 5793,
+      "b": 5984,
+      "expected": "same formula, different InChI connectivity layer",
+      "observedResult": "PASS"
+    },
+    {
+      "name": "duplicate identical source reference",
+      "a": 750,
+      "b": 750,
+      "expected": "same CID must count once",
+      "observedResult": "PASS"
+    },
+    {
+      "name": "missing identifier is not equality",
+      "a": 5793,
+      "b": 5988,
+      "expected": "two missing keys do not imply chemical identity",
+      "observedResult": "PASS"
+    }
+  ],
+  "verifiedBy": "Exact identifier/string comparisons in the publishing agent, not chemical simulation or legal assessment"
+}
