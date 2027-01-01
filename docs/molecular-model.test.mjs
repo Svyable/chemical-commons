@@ -6,10 +6,11 @@ import records from './molecular-data.mjs';
 import './molecular-reference-batch1.test.mjs';
 import './molecular-reference-batch2.test.mjs';
 import './molecular-reference-batch3.test.mjs';
+import './molecular-reference-batch4.test.mjs';
 import {validate,project,choose,selectionURL,formulaOf,displayGeometry,bondDistance} from './molecular-model.mjs';
-test('48 reference graphs, preserving the original four exact formula/count controls',()=>{
- assert.equal(validate(records).length,48);
- assert.equal(records.filter(m=>m.geometry).length,6);
+test('64 reference graphs, preserving the original four exact formula/count controls',()=>{
+ assert.equal(validate(records).length,64);
+ assert.equal(records.filter(m=>m.geometry).length,7);
  assert.deepEqual(records.slice(0,4).map(m=>[m.cid,formulaOf(m.atoms),m.atoms.length,m.bonds.length]),
   [['962','H2O',3,2],['297','CH4',5,4],['702','C2H6O',9,8],['2519','C8H10N4O2',24,25]]);
  assert.ok(records.every(m=>m.coordinateKind==='schematic'&&m.units===null));
