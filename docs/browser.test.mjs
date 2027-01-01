@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: 0BSD
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+assert.ok(process.env.BASE_URL,'Set BASE_URL to a local static server of docs/');
+const browser=await chromium.launch({headless:true});
+try{
+ for(const width of [320,390,1280]){
+  const page=await browser.newPage({viewport:{width,height:920}});
+  try{
+   await page.goto(process.env.BASE_URL);
+   await page.getByText('1,295,297,588,128',{exact:true}).first().waitFor();
+   assert.equal(await page.locator('#exact').textContent(),'1,295,297,588,128');
+   assert.equal(await page.locator('#cumulative').textContent(),'2,095,006,768,949');
+   assert.equal(await page.locator('#status').textContent(),'Count-only · no graph records');
+   await page.locator('[data-n="16"]').click();assert.equal(await page.locator('#cumulative').textContent(),'18,030');
+   await page.locator('#size').focus();await page.locator('#size').press('ArrowRight');
+   assert.equal(await page.locator('#size-output').textContent(),'17');
+   assert.equal(await page.locator('#status').textContent(),'Count-only · no graph records');
+   await page.locator('[data-n="64"]').click();
+   assert.equal(await page.locator('#exact').textContent(),'1,184,616,185,385,310,843,585,573');
+   assert.equal(await page.locator('#graph-size option').count(),6);
+   await page.locator('#graph-size').selectOption('6');
+   assert.equal(await page.locator('#graph-status').textContent(),'Class 1 of 5 · 6 vertices · 5 edges');
+   assert.equal(await page.locator('#previous').getAttribute('aria-disabled'),'true');
+   for(let i=0;i<4;i++)await page.locator('#next').click();
+   assert.equal(await page.locator('#graph-status').textContent(),'Class 5 of 5 · 6 vertices · 5 edges');
+   assert.equal(await page.locator('#next').getAttribute('aria-disabled'),'true');
+   await page.locator('#next').focus();await page.locator('#next').press('Enter');
+   assert.equal(await page.locator('#graph-status').textContent(),'Class 5 of 5 · 6 vertices · 5 edges');
+   await page.locator('#previous').focus();await page.locator('#previous').press('Enter');
+   assert.equal(await page.locator('#graph-status').textContent(),'Class 4 of 5 · 6 vertices · 5 edges');
+   await page.locator('#explore summary').click();
+   assert.equal(await page.locator('#data-table tr').count(),64);
+   const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+   assert.ok(d.s<=d.w,'Atlas overflow '+width+': '+JSON.stringify(d));
+   console.log('PASS atlas '+width+'px');
+  }finally{await page.close()}
+ }
+}finally{await browser.close()}

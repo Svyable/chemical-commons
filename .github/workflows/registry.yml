@@ -1,9 +1,9 @@
 name: Open research registry checks
 on:
   push:
-    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
+    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', 'checks/generate_site_snapshot.py', 'docs/**', '.github/workflows/registry.yml' ]
   pull_request:
-    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', '.github/workflows/registry.yml' ]
+    paths: [ 'registry/**', 'chemical-space/**', 'checks/verify_registry.py', 'checks/generate_site_snapshot.py', 'docs/**', '.github/workflows/registry.yml' ]
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,7 @@ jobs:
           python3 chemical-space/generate_quartic_trees.py --self-test
           python3 chemical-space/count_quartic_trees.py --self-test
           PYTHONPATH=chemical-space python3 -c 'from generate_quartic_trees import manifest; from count_quartic_trees import class_counts; assert [p["count"] for p in manifest(16)["partitions"]] == class_counts(16)'
+      - name: Verify exact Pages atlas snapshot and offline model
+        run: |
+          python3 checks/generate_site_snapshot.py
+          node --test docs/model.test.mjs

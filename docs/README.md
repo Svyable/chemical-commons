@@ -1,0 +1,24 @@
+# Open Chemical Space Commons site
+
+GitHub Pages serves this directory directly (no build or third-party assets).
+The atlas data is generated from exact pinned original Python scripts at
+bfce596eadfa30400c6e76ffb60a7dc47fd9cfe2. The generator emits counts through
+64 as decimal strings and only 13 generic connectivity diagrams through
+n=6. Counts through n=16 cross-check the existing bounded generator
+(18,030 classes), not a released structure dataset. The viewer is not a
+chemical design tool and cannot enumerate arbitrary structures.
+
+Run these offline checks from the repository root:
+
+```sh
+python3 checks/generate_site_snapshot.py
+node --test docs/model.test.mjs
+# After serving docs/ locally, with Playwright Chromium installed:
+BASE_URL=http://127.0.0.1:8000/ node docs/browser.test.mjs
+```
+
+The first command regenerates the static data in memory and requires exact
+byte agreement. To deliberately update the snapshot, review the pinned
+source changes and run with `--write`. The count-only tool remains bounded
+at n=64 and the original generator remains bounded at n=16. No network
+requests, clinical predictions, drug candidate claims, or legal clearance.
